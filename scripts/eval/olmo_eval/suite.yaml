@@ -1,0 +1,53 @@
+# The olmo-eval task bundles of the Olmicro evals and the provider settings their numbers depend on.
+# run.py turns each bundle into one `olmo-eval run` command; olmo-eval runs from its own environment at `commit`.
+olmo_eval:
+  repo: https://github.com/allenai/olmo-eval
+  commit: c7f14f79998fdd5b9e7abcda056ef180b8a64086
+
+# -> `-o provider.<key>=<value>` / `-o provider.kwargs.<key>=<value>`. vLLM loads the model through
+# plugins/vllm_plugin, which run.py installs into olmo-eval's environment.
+provider:
+  kind: vllm
+  kwargs:
+    enforce_eager: false
+    # Keep the Gated DeltaNet recurrent state in fp32, as in training and transformers. vLLM's default (the model
+    # dtype, bf16) changes the scores without any error.
+    mamba_ssm_cache_dtype: float32
+    attention_backend: FLASH_ATTN
+
+# num_gpus: vLLM instances (one per GPU, data parallel) the evals ran with; run.py uses min(num_gpus, visible
+# GPUs) unless --num-gpus is given. It changes speed only.
+bundles:
+  gen_mc:
+    tasks: [olmobase:gen, olmobase:mcqa_non_stem, olmobase:mcqa_stem]
+    num_gpus: 4
+  mcqa:
+    tasks: [olmobase:mcqa_non_stem, olmobase:mcqa_stem]
+    num_gpus: 4
+  math:
+    tasks: [olmobase:math]
+    num_gpus: 8
+  easy:  # perplexity / bits-per-byte suites
+    tasks: [c4_10k:ppl, olmobase:easy:qa:rc, olmobase:easy:qa:bpb, olmobase:easy:math:bpb,
+            olmobase:easy:code:bpb, code_fresh:bpb]
+    num_gpus: 4
+  math_bpb:
+    tasks: [olmobase:easy:math:bpb]
+    num_gpus: 4
+  c4_100k:
+    tasks: [c4_100k:ppl]
+    num_gpus: 4
+  lc:  # RULER at 4k-128k tokens (long-context models: stage 3 and main)
+    tasks: [ruler_all__4096, ruler_all__8192, ruler_all__16384, ruler_all__32768, ruler_all__65536,
+            ruler_all__131072]
+    num_gpus: 8
+    max_model_len: 131072
+  code:  # executes generated code in Modal sandboxes: needs a Modal account (MODAL_TOKEN_ID, MODAL_TOKEN_SECRET)
+    tasks: [olmobase:code:v2, olmobase:code_fim]
+    num_gpus: 8
+    harness: codex_universal
+    max_model_len: 8192
+    overrides:
+      - 'sandboxes={"mode":"modal","instances":16,"min_instances":8}'
+
+default_bundles: [gen_mc, math]

@@ -1,0 +1,162 @@
+{
+ "275m": {
+  "stage1": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 2621440,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "37e1ae62dccee1f0cb5c3e416572e6e48218a6c644580fa5034f575880e08c11",
+   "world_size_at_first_checkpoint": 32,
+   "train_ce_step1": 11.634921073913574
+  },
+  "stage2": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 1337,
+   "global_batch_size_tokens": 2621440,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "667c6e21ae01e6f6fc130cf4ece125d9ecb9b152667a49a6e5c08540612d5219",
+   "world_size_at_first_checkpoint": 8,
+   "train_ce_step1": 2.0546329021453857
+  },
+  "stage3": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 2097152,
+   "sequence_length": 65536,
+   "dataset_fingerprint": "7aef25a6fe7b96aadd3b4cbb32c45f69b90ba0986f5f66f5eaec1ba4ab5e63c6",
+   "world_size_at_first_checkpoint": 8,
+   "train_ce_step1": 1.9132697582244873
+  }
+ },
+ "450m": {
+  "stage1": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 4194304,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "37e1ae62dccee1f0cb5c3e416572e6e48218a6c644580fa5034f575880e08c11",
+   "world_size_at_first_checkpoint": 32,
+   "train_ce_step1": 11.598724365234375
+  },
+  "stage2": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 1337,
+   "global_batch_size_tokens": 2621440,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "667c6e21ae01e6f6fc130cf4ece125d9ecb9b152667a49a6e5c08540612d5219",
+   "world_size_at_first_checkpoint": 16,
+   "train_ce_step1": 1.9131968021392822
+  },
+  "stage3": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 2097152,
+   "sequence_length": 65536,
+   "dataset_fingerprint": "7aef25a6fe7b96aadd3b4cbb32c45f69b90ba0986f5f66f5eaec1ba4ab5e63c6",
+   "world_size_at_first_checkpoint": 8,
+   "train_ce_step1": 3.4410135746002197
+  }
+ },
+ "810m": {
+  "stage1": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 5242880,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "37e1ae62dccee1f0cb5c3e416572e6e48218a6c644580fa5034f575880e08c11",
+   "world_size_at_first_checkpoint": 64,
+   "train_ce_step1": 11.6490478515625
+  },
+  "stage2": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 1337,
+   "global_batch_size_tokens": 4194304,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "416396dee68e55a9ae4290dc4c4e016e4ff26e27eb5b0b1287578816364bc1d6",
+   "world_size_at_first_checkpoint": 8,
+   "train_ce_step1": 1.808153748512268
+  },
+  "stage3": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 4194304,
+   "sequence_length": 65536,
+   "dataset_fingerprint": "7aef25a6fe7b96aadd3b4cbb32c45f69b90ba0986f5f66f5eaec1ba4ab5e63c6",
+   "world_size_at_first_checkpoint": 8,
+   "train_ce_step1": 3.42384934425354
+  }
+ },
+ "1.4b": {
+  "stage1": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 8388608,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "37e1ae62dccee1f0cb5c3e416572e6e48218a6c644580fa5034f575880e08c11",
+   "world_size_at_first_checkpoint": 256,
+   "train_ce_step1": 11.708684921264648
+  },
+  "stage2": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 1337,
+   "global_batch_size_tokens": 8388608,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "416396dee68e55a9ae4290dc4c4e016e4ff26e27eb5b0b1287578816364bc1d6",
+   "world_size_at_first_checkpoint": 8,
+   "train_ce_step1": 1.708079218864441
+  },
+  "stage3": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 4194304,
+   "sequence_length": 65536,
+   "dataset_fingerprint": "7aef25a6fe7b96aadd3b4cbb32c45f69b90ba0986f5f66f5eaec1ba4ab5e63c6",
+   "world_size_at_first_checkpoint": 32,
+   "train_ce_step1": 2.8119044303894043
+  }
+ },
+ "2.7b": {
+  "stage1": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 8388608,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "37e1ae62dccee1f0cb5c3e416572e6e48218a6c644580fa5034f575880e08c11",
+   "world_size_at_first_checkpoint": 128,
+   "train_ce_step1": 11.766406059265137
+  },
+  "stage2": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 1337,
+   "global_batch_size_tokens": 8388608,
+   "sequence_length": 8192,
+   "dataset_fingerprint": "fc1245859abb4086794d73bd6ad05665e9a2df55777c6ff7b1c2febef9c60f27",
+   "world_size_at_first_checkpoint": 32,
+   "train_ce_step1": 1.5922536849975586
+  },
+  "stage3": {
+   "init_seed": 12536,
+   "model_init_seed": 0,
+   "data_loader_seed": 34521,
+   "global_batch_size_tokens": 4194304,
+   "sequence_length": 65536,
+   "dataset_fingerprint": "7aef25a6fe7b96aadd3b4cbb32c45f69b90ba0986f5f66f5eaec1ba4ab5e63c6",
+   "world_size_at_first_checkpoint": 32,
+   "train_ce_step1": 3.081319808959961
+  }
+ }
+}
