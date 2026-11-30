@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# uv.lock IS tracked: it is the reproducibility claim for this repo.
+
+# Local outputs (training runs, downloaded checkpoints, eval results)
+runs/
+ckpts/
+/ckpt/
+/hf/
+/hf-model/
+results/
+wandb/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

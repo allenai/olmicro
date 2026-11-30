@@ -1,0 +1,84 @@
+# The olmo-eval task bundles of the released Olmicro evals and the provider settings their numbers depend on, as
+# the released runs launched them. run.py turns each bundle into one `olmo-eval run` command; olmo-eval runs from
+# its own environment, at the bundle's `commit` (default: olmo_eval.commit). Every commit below locks the same
+# stack: vLLM 0.19.1, torch 2.10, transformers 5.12.1.
+olmo_eval:
+  repo: https://github.com/allenai/olmo-eval
+  commit: d6d82fa9c419559c9f1b0c0fdf63737ad2556dd3
+
+# -> `-o provider.<key>=<value>` / `-o provider.kwargs.<key>=<value>`. vLLM loads the model through
+# plugins/vllm_plugin, which run.py installs into olmo-eval's environment.
+provider:
+  kind: vllm
+  kwargs:
+    # Keep the Gated DeltaNet recurrent state in fp32, as in training and transformers. vLLM's default (the model
+    # dtype, bf16) changes the scores without any error.
+    mamba_ssm_cache_dtype: float32
+    language_model_only: true
+    attention_backend: FLASH_ATTN
+
+# num_gpus: vLLM instances (one per GPU, data parallel) the evals ran with; run.py uses min(num_gpus, visible
+# GPUs) unless --num-gpus is given. It changes speed only.
+# max_model_len: the long-context bundles ran with twice their longest task (and VLLM_ALLOW_LONG_MAX_MODEL_LEN=1,
+# which run.py always sets), so a prompt that tokenizes past its nominal length runs instead of being cut.
+bundles:
+  qa_likelihood:  # multiple choice and likelihood-scored QA
+    tasks: [olmobase:mcqa_stem:v3, olmobase:mcqa_non_stem:v3, hellaswag:rc:olmo3base, lambada:olmo3base,
+            winogrande:rc:olmo3base, basic_skills:rc:olmo3base]
+    num_gpus: 4
+  qa_generation:  # generative QA
+    tasks: [drop:gen:olmo3base, jeopardy:gen:olmo3base, naturalqs:gen:olmo3base, squad:gen:olmo3base,
+            coqa:gen:olmo3base]
+    num_gpus: 4
+  math:
+    tasks: [olmobase:math:v3]
+    num_gpus: 8
+  code:  # executes generated code in Modal sandboxes: needs a Modal account (MODAL_TOKEN_ID, MODAL_TOKEN_SECRET)
+    commit: 43ce71812585fa6b995b6ba718daa769c027fa3b
+    tasks: [olmobase:code:v4]
+    num_gpus: 8
+    harness: codex_universal
+    overrides:
+      - 'sandboxes={"mode":"modal","instances":16,"min_instances":8}'
+  code_fim:  # fill-in-the-middle; Modal sandboxes as for code
+    commit: 0fcb168fda58b54e0f95d2c620ec2bc1d974d7df
+    tasks: [olmobase:code_fim]
+    num_gpus: 8
+    harness: codex_universal
+    overrides:
+      - 'sandboxes={"mode":"modal","instances":16,"min_instances":8}'
+  ruler:  # RULER, 4k to 128k tokens
+    tasks: [ruler_all_v2__4096, ruler_all_v2__8192, ruler_all_v2__16384, ruler_all_v2__32768, ruler_all_v2__65536,
+            ruler_all_v2__131072]
+    num_gpus: 4
+    max_model_len: 262144
+  helmet:  # HELMET, 4k to 128k tokens: recall, RAG, re-ranking, long-document QA, summarization, in-context learning
+    tasks: [helmet_recall__4096:base_v2, helmet_rag__4096:base_v2, helmet_rerank__4096:base_v2,
+            helmet_longqa__4096:base_v2, helmet_summ__4096:base_v2, helmet_icl__4096:base_v2,
+            helmet_recall__8192:base_v2, helmet_rag__8192:base_v2, helmet_rerank__8192:base_v2,
+            helmet_longqa__8192:base_v2, helmet_summ__8192:base_v2, helmet_icl__8192:base_v2,
+            helmet_recall__16384:base_v2, helmet_rag__16384:base_v2, helmet_rerank__16384:base_v2,
+            helmet_longqa__16384:base_v2, helmet_summ__16384:base_v2, helmet_icl__16384:base_v2,
+            helmet_recall__32768:base_v2, helmet_rag__32768:base_v2, helmet_rerank__32768:base_v2,
+            helmet_longqa__32768:base_v2, helmet_summ__32768:base_v2, helmet_icl__32768:base_v2,
+            helmet_recall__65536:base_v2, helmet_rag__65536:base_v2, helmet_rerank__65536:base_v2,
+            helmet_longqa__65536:base_v2, helmet_summ__65536:base_v2, helmet_icl__65536:base_v2,
+            helmet_recall__131072:base_v2, helmet_rag__131072:base_v2, helmet_rerank__131072:base_v2,
+            helmet_longqa__131072:base_v2, helmet_summ__131072:base_v2, helmet_icl__131072:base_v2]
+    num_gpus: 4
+    max_model_len: 262144
+  helmet_cite:  # HELMET's citation tasks; the helmet harness serves the AutoAIS NLI scorer on one more GPU
+    tasks: [helmet_cite__4096:base_v2, helmet_cite__8192:base_v2, helmet_cite__16384:base_v2,
+            helmet_cite__32768:base_v2, helmet_cite__65536:base_v2, helmet_cite__131072:base_v2]
+    num_gpus: 1
+    harness: helmet
+    max_model_len: 262144
+  state_bench_v2:  # StateBench v2, under 2k to 128k tokens
+    commit: e21cc26cde89d3f347d48d4b122d03f7d64c9761
+    tasks: [state_bench_v2:tokens_under_2k, state_bench_v2:tokens_4k, state_bench_v2:tokens_8k,
+            state_bench_v2:tokens_16k, state_bench_v2:tokens_32k, state_bench_v2:tokens_64k,
+            state_bench_v2:tokens_128k]
+    num_gpus: 4
+    max_model_len: 262144
+
+default_bundles: [qa_likelihood, qa_generation, math]

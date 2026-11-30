@@ -1,0 +1,3 @@
+# Managed dev checkout of stock upstream transformers, cloned on demand by
+# scripts/regenerate_hf_from_modular.py. Never committed.
+/.transformers-src/
