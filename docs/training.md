@@ -39,16 +39,15 @@ model is in [`src/olmicro/model.py`](../src/olmicro/model.py) and the data in
   |---|---|---|
   | 1 pretraining | OLMo-mix-0925-official, 950 files, 24 TB ([`pretrain.txt`](../src/olmicro/data_lists/pretrain.txt)) | **Yes**, every size: the same files in the same order, so the same data order (checked by fingerprint and by reproducing the loss step by step) |
   | 2 midtraining | OLMo-midtraining-mix-0925-ingredient2-100B, Olmo Hybrid's midtraining data: 12,252 files, 100B tokens ([`midtrain.yaml`](../src/olmicro/data_lists/midtrain.yaml)) | **Yes** for 275m, 450m and 2.7b (fingerprints match). **No** for 810m and 1.4b: 0.18% of the tokens differ |
-  | 3 long-context extension | OLMo-longmino-mix-0925, Olmo Hybrid's long-context mix: 1,000 files, 100B tokens | **No**: a different sample from our runs; the exact data is being uploaded |
+  | 3 long-context extension | OLMo-longmino-mix-0925, Olmo Hybrid's long-context mix: 1,000 files, 100B tokens | **No**: a different sample from our runs, whose exact data is not public |
 
   - **Pretraining is reproducible from public data:** the same data in the same order, and the same
     hyperparameters and seeds. Resuming from a released checkpoint matches the logged loss to about 1e-4 over the
     first steps (the checks are on the [`testing`](https://github.com/allenai/olmicro/tree/testing) branch). Results are not bitwise identical across GPU types, attention kernels or GPU counts. From
     scratch, the initial weights depend on the GPU type and sharding, so they match in distribution rather than
     bit for bit.
-  - **Midtraining and long-context extension are work in progress.** They train with the runs' hyperparameters,
-    seeds and token budget on the data above, but are not yet shown to reproduce the runs step for step.
-    Released checkpoints for every stage can be downloaded now.
+  - **Midtraining and long-context extension** train with the runs' hyperparameters, seeds and token budget on
+    the data above. They are not shown to reproduce the runs step for step.
 
   Long-context extension packs documents into 65,536-token instances; if that yields fewer than the 100B tokens
   of the stage, the trainer starts a second (reshuffled) epoch. The first start of a stage writes caches to
@@ -74,9 +73,8 @@ by all nodes, or a `gs://` / `s3://` URL), plus any config field as a dotted ove
 after `uv sync`, or prefix the commands with `uv run`).
 
 ```bash
-# Stage 1, on 4 nodes of 8 GPUs like the original 275m run
-torchrun --nnodes 4 --nproc-per-node 8 --rdzv-backend c10d --rdzv-endpoint $HEAD_NODE:29500 \
-    scripts/train/pretrain.py --size 275m --save-folder gs://my-bucket/275m/stage1
+# Stage 1 from scratch
+torchrun --nproc-per-node 8 scripts/train/pretrain.py --size 275m --save-folder gs://my-bucket/275m/stage1
 
 # Stage 2 from the released stage-1 final checkpoint (or --load-path your own stage-1 final)
 uv run scripts/download_checkpoint.py --size 275m --stage 1 --step final --out ckpts/275m-stage1-final

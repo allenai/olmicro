@@ -10,7 +10,7 @@
 #   - 275m, 450m, 2.7b: these are exactly the tokens and the order the released runs trained on (same dataset
 #     fingerprint).
 #   - 810m, 1.4b: their runs drew from 12,197 of these source files, a slightly different selection that is not
-#     public yet; they use the second column here, so they train on Olmo Hybrid's data, not their runs' exact data.
+#     public; they use the second column here, so they train on Olmo Hybrid's data, not their runs' exact data.
 tokens_by_global_batch_size: [2621440, 8388608]
 sources:
 - source_name: sponge

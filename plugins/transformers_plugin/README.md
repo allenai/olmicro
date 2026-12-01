@@ -4,7 +4,7 @@ Hugging Face `transformers` implementation of the Olmicro architecture (`olmicro
 **Olmicro** classes) — config, modeling, and the Olmo-core → HF weight converter. Registers the
 architecture with the transformers `Auto*` classes, so no transformers fork is needed.
 
-This is a bridge until the architecture is supported in transformers itself; the class names will change then.
+This is a bridge until the architecture is supported in transformers itself; the class names may change then.
 The released model repos also ship this code, so `trust_remote_code=True` works without installing the plugin.
 
 ## Install as a dependency

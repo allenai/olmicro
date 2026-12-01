@@ -1,7 +1,7 @@
 """
 Stage 2 of Olmicro: midtraining on 100B tokens of a 61-source mixture.
 
-Work in progress: this recipe reads Olmo Hybrid's public midtraining data, which is exactly the released
+This recipe reads Olmo Hybrid's public midtraining data, which is exactly the released
 runs' data for 275m, 450m and 2.7b; for 810m and 1.4b, 0.18% of the tokens differ. See README.md.
 
 Starts from the final pretrain checkpoint with a fresh optimizer and step counter, as the released
@@ -30,9 +30,9 @@ import sys
 
 from olmicro.recipes import Stage, main
 
-WIP = ("Olmicro midtraining is work in progress: it reads Olmo Hybrid's public midtraining data, which matches the released runs for 275m, 450m and 2.7b; for 810m and 1.4b, 0.18% of the tokens differ. See README.md.")
+DATA_NOTE = ("Olmicro midtraining reads Olmo Hybrid's public midtraining data, which matches the released runs for 275m, 450m and 2.7b; for 810m and 1.4b, 0.18% of the tokens differ. See README.md.")
 
 if __name__ == "__main__":
     if os.environ.get("RANK", "0") == "0":
-        print(f"NOTE: {WIP}", file=sys.stderr)
+        print(f"NOTE: {DATA_NOTE}", file=sys.stderr)
     main(Stage.midtrain, __doc__)

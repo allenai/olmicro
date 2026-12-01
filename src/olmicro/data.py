@@ -7,9 +7,9 @@ layout, via ``--data-root``).
 - Stage 2 (midtrain): ``data_lists/midtrain.yaml``, olmo-core's OLMo-midtraining-mix-0925-ingredient2-100B (Olmo
   Hybrid 7B's midtraining data) with the per-file selection pinned. For 275m, 450m and 2.7b this is exactly the
   data the released runs trained on; 810m and 1.4b drew a slightly different selection (0.18% of tokens differ),
-  which is not public yet.
+  which is not public.
 - Stage 3 (long-context extension): olmo-core's OLMo-longmino-mix-0925 (Olmo Hybrid 7B's long-context data). The
-  released runs packed a larger pool of long documents that is not public yet, so this stage continues training
+  released runs packed a larger pool of long documents that is not public, so this stage continues training
   correctly but does not reproduce the runs step for step.
 
 Only the file *names* and *sizes* (for midtraining, the selected sizes) enter olmo-core's dataset fingerprint, so a
